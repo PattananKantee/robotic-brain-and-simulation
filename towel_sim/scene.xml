@@ -15,6 +15,10 @@
     <material name="blue" rgba="0.55 0.82 0.86 1"/>
     <material name="towel" rgba="0.98 0.78 0.74 1"/>
     <material name="wall" rgba="0.85 0.87 0.88 1"/>
+
+    <!-- โมเดลแขน SO-101 (สีขาว/สีดำ) จาก repo SO-ARM100; ไฟล์ mesh อยู่ในโฟลเดอร์ assets -->
+    <model name="so101_white" file="so101_white.xml"/>
+    <model name="so101_black" file="so101_black.xml"/>
   </asset>
 
   <worldbody>
@@ -24,25 +28,28 @@
     <geom name="table" type="box" size="0.38 0.40 0.02" pos="0.17 0.05 -0.02" material="wood"
           friction="0.8 0.005 0.0001"/>
 
-    <!-- ผนังด้านซ้าย -->
+    <!-- ผนังด้านซ้าย / ด้านหน้า -->
     <geom name="wall_left" type="box" size="0.01 0.40 0.30" pos="-0.22 0.05 0.30" material="wall"
           contype="0" conaffinity="0"/>
-
     <geom name="wall_front" type="box" size="0.40 0.01 0.30" pos="0.17 -0.31 0.30" material="wall"
-      contype="0" conaffinity="0"/>
+          contype="0" conaffinity="0"/>
 
-    <!-- ฐานสีฟ้า ~24x15x4 ซม. เรียงซ้าย-ขวา ที่ด้านหลัง -->
+    <!-- ฐานสีฟ้า ~24x15x4 ซม. เรียงซ้าย-ขวา ที่ด้านหลัง (ผิวบนสูง z=0.04) -->
     <body name="base_white" pos="-0.02 0.28 0.0">
       <geom type="box" size="0.12 0.075 0.02" pos="0 0 0.02" material="blue"/>
-      <!-- TODO: ใส่ SO-101 สีขาว (ฐานซ้ายในภาพ) -->
-      <geom type="box" size="0.03 0.03 0.06" pos="0 0.02 0.10" rgba="0.95 0.95 0.95 1"
-            contype="0" conaffinity="0"/>
     </body>
     <body name="base_black" pos="0.30 0.28 0.0">
       <geom type="box" size="0.12 0.075 0.02" pos="0 0 0.02" material="blue"/>
-      <!-- TODO: ใส่ SO-101 สีดำ (ฐานขวาในภาพ) -->
-      <geom type="box" size="0.03 0.03 0.06" pos="0 0.02 0.10" rgba="0.1 0.1 0.1 1"
-            contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- SO-101 สีขาว (ฐานซ้าย) และสีดำ (ฐานขวา)
+         แขนที่ q=0 ยื่นไปทาง +x ของฐานแขน; หมุนรอบ z -90° ให้ยื่นไปทาง -y (ไปหาผ้า)
+         ขยับตำแหน่งแขนบนฐานฟ้าได้ที่ pos (ตอนนี้อยู่กลางฐาน เยื้องไปด้านหลังนิดหน่อย) -->
+    <body name="arm_white_mount" pos="-0.02 0.29 0.04" euler="0 0 -90">
+      <attach model="so101_white" body="base" prefix="w_"/>
+    </body>
+    <body name="arm_black_mount" pos="0.30 0.29 0.04" euler="0 0 -90">
+      <attach model="so101_black" body="base" prefix="b_"/>
     </body>
 
     <!-- กล่อง D405 (ขาว) หน้าขวา: ~10x7x4 ซม. -->
@@ -52,15 +59,15 @@
     <body name="towel_target" pos="0 0 0.03"/>
     <body name="top_target"   pos="0.03 0.10 0"/>
 
-    <!-- ผ้า: ตอนนี้ปล่อยจากสูง 25 ซม. -->
+    <!-- ผ้า: วางบนโต๊ะ (ถ้าอยากทดสอบการตก เปลี่ยน z ของ pos เป็น 0.25) -->
     <flexcomp name="towel" type="grid" dim="3" count="6 6 3" spacing="0.03 0.03 0.0165"
               pos="0 0 0.03" radius="0.002" mass="0.1" material="towel">
       <contact condim="3" solref="0.02 1" solimp="0.9 0.95 0.001" selfcollide="none" friction="1.0"/>
       <edge equality="true" damping="0.1"/>
     </flexcomp>
-    
+
     <body name="probe" mocap="true" pos="0 -0.20 0.03">
-  <geom type="box" size="0.01 0.04 0.02" rgba="1 0.2 0.2 1" friction="1.0 0.005 0.0001"/>
+      <geom type="box" size="0.01 0.04 0.02" rgba="1 0.2 0.2 1" friction="1.0 0.005 0.0001"/>
     </body>
 
     <!-- side: ติดบนกล่อง D405 หันไปทาง -x (ผนังซ้าย) เงยขึ้น ~4° -->
