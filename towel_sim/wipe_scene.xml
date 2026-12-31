@@ -1,0 +1,350 @@
+<mujoco model="so101_towel_scene">
+  <!-- เฟรม: x = ขวา, y = ไปทางด้านหลังโต๊ะ, z = สูง, ผิวโต๊ะ z=0 -->
+  <!-- ค่าทั้งหมดประมาณจากภาพถ่าย ต้องวัดจริงแล้วปรับ -->
+  <compiler angle="degree"/>
+  <option timestep="0.0020833" integrator="Euler" solver="CG" tolerance="1e-6"/>
+  <size memory="256M"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.35 0.35 0.35" specular="0 0 0"/>
+  </visual>
+
+  <asset>
+    <material name="wood" rgba="0.86 0.73 0.52 1"/>
+    <material name="blue" rgba="0.55 0.82 0.86 1"/>
+    <material name="towel" rgba="0.98 0.78 0.74 1"/>
+    <material name="wall" rgba="0.85 0.87 0.88 1"/>
+
+    <!-- โมเดลแขน SO-101 (สีขาว/สีดำ) จาก repo SO-ARM100; ไฟล์ mesh อยู่ในโฟลเดอร์ assets -->
+    <model name="so101_white" file="so101_white.xml"/>
+    <model name="so101_black" file="so101_black.xml"/>
+  </asset>
+
+  <worldbody>
+    <light directional="true" pos="0 0 1" dir="0.2 0.3 -1" diffuse="0.25 0.25 0.25" specular="0 0 0"/>
+
+    <!-- โต๊ะ: x จาก -0.21 ถึง 0.55, y จาก -0.35 ถึง 0.45 -->
+    <geom name="table" type="box" size="0.38 0.40 0.02" pos="0.17 0.05 -0.02" material="wood"
+          friction="0.8 0.005 0.0001"/>
+
+    <!-- ช่องน้ำ 20x14 (ขนาดช่อง 10 มม.) -->
+    <geom name="wet_0_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_0_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.1150 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_1_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.1050 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_2_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0950 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_3_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0850 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_4_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0750 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_5_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0650 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_6_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0550 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_7_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0450 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_8_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0350 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_9_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0250 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_10_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0150 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_0" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_1" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_2" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_3" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_4" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_5" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_6" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_7" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_8" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_9" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_10" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_11" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_12" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_11_13" type="box" size="0.0050 0.0050 0.0003" pos="-0.0050 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_12_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0050 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_13_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0150 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_14_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0250 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_15_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0350 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_16_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0450 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_17_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0550 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_18_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0650 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_0" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_1" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_2" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_3" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_4" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0650 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_5" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0750 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_6" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0850 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_7" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.0950 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_8" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1050 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_9" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1150 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_10" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1250 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_11" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1350 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+    <geom name="wet_19_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
+
+    <!-- ผนังด้านซ้าย / ด้านหน้า -->
+    <geom name="wall_left" type="box" size="0.01 0.40 0.30" pos="-0.22 0.05 0.30" material="wall"
+          contype="0" conaffinity="0"/>
+    <geom name="wall_front" type="box" size="0.40 0.01 0.30" pos="0.17 -0.31 0.30" material="wall"
+          contype="0" conaffinity="0"/>
+
+    <!-- ฐานสีฟ้า ~24x15x4 ซม. เรียงซ้าย-ขวา ที่ด้านหลัง (ผิวบนสูง z=0.04) -->
+    <body name="base_white" pos="-0.02 0.28 0.0">
+      <geom type="box" size="0.12 0.075 0.02" pos="0 0 0.02" material="blue"/>
+    </body>
+    <body name="base_black" pos="0.30 0.28 0.0">
+      <geom type="box" size="0.12 0.075 0.02" pos="0 0 0.02" material="blue"/>
+    </body>
+
+    <!-- SO-101 สีขาว (ฐานซ้าย) และสีดำ (ฐานขวา)
+         แขนที่ q=0 ยื่นไปทาง +x ของฐานแขน; หมุนรอบ z -90° ให้ยื่นไปทาง -y (ไปหาผ้า)
+         ขยับตำแหน่งแขนบนฐานฟ้าได้ที่ pos (ตอนนี้อยู่กลางฐาน เยื้องไปด้านหลังนิดหน่อย) -->
+    <body name="arm_white_mount" pos="-0.02 0.29 0.04" euler="0 0 -90">
+      <attach model="so101_white" body="base" prefix="w_"/>
+    </body>
+    <body name="arm_black_mount" pos="0.30 0.29 0.04" euler="0 0 -90">
+      <attach model="so101_black" body="base" prefix="b_"/>
+    </body>
+
+    <!-- กล่อง D405 (ขาว) หน้าขวา: ~10x7x4 ซม. -->
+    <geom name="d405_box" type="box" size="0.05 0.035 0.02" pos="0.30 -0.03 0.02" rgba="0.95 0.95 0.95 1"/>
+
+    <!-- จุดเล็งของกล้อง (ไม่มีรูปร่าง ไม่ชนอะไร) -->
+    <body name="towel_target" pos="0 0 0.03"/>
+    <body name="top_target"   pos="0.03 0.10 0"/>
+
+
+    <!-- side: ติดบนกล่อง D405 หันไปทาง -x (ผนังซ้าย) เงยขึ้น ~4° -->
+    <camera name="side" pos="0.24 -0.03 0.06" xyaxes="0 1 0 0.07 0 1" fovy="58"/>
+    <!-- top: อยู่หน้าโต๊ะ สูง 40 ซม. เอียงลง ~50° เล็งไปที่ด้านหลัง -->
+    <camera name="top" pos="0.03 -0.22 0.40" mode="targetbody" target="top_target" fovy="40"/>
+  </worldbody>
+</mujoco>
