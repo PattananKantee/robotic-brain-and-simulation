@@ -310,6 +310,12 @@
     <geom name="wet_19_12" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1450 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
     <geom name="wet_19_13" type="box" size="0.0050 0.0050 0.0003" pos="0.0750 0.1550 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>
 
+    <!-- ผ้าเช็ดสีชมพู 15x15x3.3 ซม. (อิสระบนโต๊ะ): แขนกดด้านบนแล้วลากไปเช็ด -->
+    <body name="cloth" pos="0.0 0.0 0.0166">
+      <freejoint name="cloth_free"/>
+      <geom name="cloth" type="box" size="0.075 0.075 0.0165" rgba="0.98 0.78 0.74 1" friction="1.2 0.005 0.0001" mass="0.1"/>
+    </body>
+
     <!-- ผนังด้านซ้าย / ด้านหน้า -->
     <geom name="wall_left" type="box" size="0.01 0.40 0.30" pos="-0.22 0.05 0.30" material="wall"
           contype="0" conaffinity="0"/>
@@ -347,4 +353,9 @@
     <!-- top: อยู่หน้าโต๊ะ สูง 40 ซม. เอียงลง ~50° เล็งไปที่ด้านหลัง -->
     <camera name="top" pos="0.03 -0.22 0.40" mode="targetbody" target="top_target" fovy="40"/>
   </worldbody>
+
+  <contact>
+    <!-- ผ้า-โต๊ะ: ลื่นกว่าผ้า-ปลายนิ้ว (1.2) ไม่งั้นลากผ้าไม่ได้ -->
+    <pair geom1="cloth" geom2="table" condim="3" friction="0.4 0.4 0.005 0.0001 0.0001" solref="0.03 1"/>
+  </contact>
 </mujoco>

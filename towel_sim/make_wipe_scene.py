@@ -19,5 +19,20 @@ for i in range(nx):
         cells.append(f'    <geom name="wet_{i}_{j}" type="box" size="{CELL/2:.4f} {CELL/2:.4f} 0.0003" '
                      f'pos="{x:.4f} {y:.4f} 0.0003" rgba="0.12 0.42 0.95 0" contype="0" conaffinity="0"/>')
 s = s.replace("    <!-- ผนังด้านซ้าย", "\n".join(cells) + "\n\n    <!-- ผนังด้านซ้าย", 1)
+cloth = """    <!-- ผ้าเช็ดสีชมพู 15x15x3.3 ซม. (อิสระบนโต๊ะ): แขนกดด้านบนแล้วลากไปเช็ด -->
+    <body name="cloth" pos="0.0 0.0 0.0166">
+      <freejoint name="cloth_free"/>
+      <geom name="cloth" type="box" size="0.075 0.075 0.0165" rgba="0.98 0.78 0.74 1" friction="1.2 0.005 0.0001" mass="0.1"/>
+    </body>
+
+"""
+s = s.replace("    <!-- ผนังด้านซ้าย", cloth + "    <!-- ผนังด้านซ้าย", 1)
+contact = """
+  <contact>
+    <!-- ผ้า-โต๊ะ: ลื่นกว่าผ้า-ปลายนิ้ว (1.2) ไม่งั้นลากผ้าไม่ได้ -->
+    <pair geom1="cloth" geom2="table" condim="3" friction="0.4 0.4 0.005 0.0001 0.0001" solref="0.03 1"/>
+  </contact>
+"""
+s = s.replace("</mujoco>", contact + "</mujoco>")
 open("wipe_scene.xml", "w", encoding="utf-8").write(s)
 print(f"เขียน wipe_scene.xml: {nx}x{ny} ช่อง, timestep={DT:.6f}")
